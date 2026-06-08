@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 text-slate-900 dark:text-slate-100 antialiased min-h-screen transition-colors duration-300;
+}
+
+* {
+  @apply border-blue-200 dark:border-slate-700 transition-colors duration-300;
+}
+
+::selection {
+  @apply bg-blue-400/25 dark:bg-blue-500/40 text-slate-900 dark:text-slate-100;
+}
+
+.brand-ribbon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.brand-ribbon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42) 38%, rgba(255,255,255,0.18) 62%, rgba(255,255,255,0.72));
+  pointer-events: none;
+}
+
+.brand-ribbon-track {
+  display: flex;
+  gap: 5rem;
+  padding: 0 2rem;
+  transform: translateX(0);
+  animation: ribbonScroll 18s linear infinite;
+}
+
+.brand-ribbon-item {
+  color: rgba(15, 23, 42, 0.12);
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.65em;
+  white-space: nowrap;
+  opacity: 0.12;
+  text-shadow: 0 0 24px rgba(255,255,255,0.4);
+  filter: blur(0.02em);
+}
+
+.brand-ribbon-item:nth-child(odd) {
+  opacity: 0.08;
+}
+
+@keyframes ribbonScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  background-size: 1000px 100%;
+}
