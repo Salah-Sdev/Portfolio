@@ -70,14 +70,13 @@ const Home = () => {
                   Salah.Kh
                 </motion.span>
                 <motion.img 
-                  src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" 
+                  src="/src/assets/image1.jpg" 
                   alt="Salah.Kh Avatar" 
                   className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-blue-200 dark:border-slate-700 object-cover shadow-lg"
                   animate={{ y: [0, -10, 0], rotate: [0, 5, -5, 0] }}
                   transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                 />
               </motion.h1>
-
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
